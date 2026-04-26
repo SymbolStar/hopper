@@ -99,12 +99,54 @@ const tools = [
   {
     name: "task_pool.update",
     description: "Update task fields/status",
-    inputSchema: { type: "object", properties: {}, additionalProperties: true }
+    inputSchema: {
+      type: "object",
+      properties: {
+        task_id: { type: "string" },
+        expected_rev: { type: "integer" },
+        patch: {
+          type: "object",
+          properties: {
+            title: { type: "string" },
+            description: { type: "string" },
+            priority: { enum: ["critical", "high", "medium", "low"] },
+            status: {
+              enum: ["todo", "claimed", "doing", "waiting", "review", "done", "failed", "cancelled"]
+            },
+            tags: { type: "array", items: { type: "string" } },
+            properties: { type: "object" },
+            flow_id: { type: "string" }
+          }
+        },
+        decision_context: { type: "string" }
+      },
+      required: ["task_id", "expected_rev", "patch"]
+    }
   },
   {
     name: "task_pool.resolve",
     description: "Resolve/complete a task",
-    inputSchema: { type: "object", properties: {}, additionalProperties: true }
+    inputSchema: {
+      type: "object",
+      properties: {
+        task_id: { type: "string" },
+        expected_rev: { type: "integer" },
+        outcome: { enum: ["done", "failed", "cancelled"] },
+        summary: { type: "string" },
+        evidence: {
+          type: "array",
+          items: {
+            type: "object",
+            properties: {
+              kind: { type: "string" },
+              ref: { type: "string" }
+            },
+            required: ["kind", "ref"]
+          }
+        }
+      },
+      required: ["task_id", "expected_rev", "outcome", "summary"]
+    }
   }
 ] as const;
 
