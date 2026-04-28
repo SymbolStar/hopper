@@ -1,12 +1,14 @@
 {
-  "name": "task-pool",
+  "name": "hopper",
   "version": "0.1.0",
+  "description": "Lightweight task pool for multi-agent coordination — MCP server + CLI",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/index.ts",
-    "test": "vitest"
+    "test": "vitest",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.5",
@@ -20,6 +22,9 @@
     "vitest": "^3.2.4"
   },
   "bin": {
-    "task-pool": "./src/cli.ts"
-  }
+    "hopper": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ]
 }
